@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP, prefersReduced } from "@/lib/gsap";
 import { services } from "@/lib/site";
+import { isLite } from "@/lib/perf";
 import SplitReveal from "../anim/SplitReveal";
 
 function MockMagento() {
@@ -85,7 +86,8 @@ export default function ServicesStack() {
         gsap.to(card, {
           scale: 0.9,
           opacity: 0.45,
-          filter: "blur(2px)",
+          // animated blur repaints the whole card every frame — skip it on low-end devices
+          ...(isLite() ? {} : { filter: "blur(2px)" }),
           ease: "none",
           scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true },
         });

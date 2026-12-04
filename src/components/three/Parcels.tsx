@@ -88,9 +88,9 @@ export default function Parcels() {
     <div ref={wrap} className="h-full w-full">
       <Canvas
         frameloop={visible ? "always" : "never"}
-        dpr={[1, 1.75]}
+        dpr={[1, 1.5]}
         camera={{ position: [0, 0, 10.5], fov: 38 }}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "default" }}
       >
         <ambientLight intensity={0.85} />
         <directionalLight position={[4, 6, 5]} intensity={2.1} />

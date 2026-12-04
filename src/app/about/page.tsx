@@ -8,13 +8,13 @@ import Journey from "@/components/sections/Journey";
 import SpecSheet from "@/components/sections/SpecSheet";
 import TapeMarquee from "@/components/sections/TapeMarquee";
 import { principles, site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 import { getPhotos } from "@/lib/photo";
 import Portrait from "@/components/ui/Portrait";
 
-export const metadata: Metadata = {
-  title: "About",
-  description: `${site.name} — BCA graduate, IMAX Chandigarh PHP programme, and eCommerce developer at Technodeft since 2022.`,
-};
+const description = `${site.name} — BCA graduate, IMAX Chandigarh PHP programme, and eCommerce developer at Technodeft since 2022.`;
+
+export const metadata: Metadata = pageMeta({ path: "/about", title: "About", description });
 
 const story = [
   "It started with a BCA from 2018 to 2021, where programming went from a subject I studied to something I did for fun.",

@@ -13,17 +13,17 @@ export const site = {
   company: "Technodeft",
   location: "India", // TODO: city, e.g. "Chandigarh, India"
   timezone: "Asia/Kolkata",
-  email: "abhishek.thakur@example.com", // TODO: real email
-  phone: "", // TODO: optional, e.g. "+91 98xxxxxx"
+  email: "abuthakur293@gmail.com",
+  phone: "+91 80917 18116",
   github: "https://github.com/Abhishekthakur123",
   linkedin: "https://www.linkedin.com/in/abhishek-thakur-84a042272/",
-  url: "https://abhishek-thakur-dev.vercel.app",
+  url: "https://abhishek-thakur-dev-navy.vercel.app",
   available: "Open to new roles & freelance",
   tagline: "I build the storefronts people actually buy from.",
   intro:
     "I'm Abhishek — a developer at Technodeft who spends most of my days inside the Dell storefront. Four years of Magento 2, Adobe Experience Manager and PHP have taught me one thing: every millisecond and every click at checkout is revenue.",
   summary:
-    "eCommerce developer with 4+ years at Technodeft building and maintaining storefronts for global brands — Dell, SanDisk, Western Digital, PlantShed, Raintree and Meraj Couture. Works across Magento 2 (themes, modules, checkout, GraphQL) and Adobe Experience Manager (pages, components, campaign sections), with a frontend toolkit of Tailwind CSS, Alpine.js and modern JavaScript. Currently spends most of his time on the Dell store.",
+    "eCommerce developer with 4+ years at Technodeft building and maintaining storefronts for global brands — Dell, SanDisk, Western Digital, PlantShed, Raintree and Meraj Couture. Works across Magento 2 (themes, modules, checkout, GraphQL) and Adobe Experience Manager (pages, components, campaign sections), with a frontend toolkit of Tailwind CSS, Alpine.js and modern JavaScript. Also builds with Laravel, Shopify, WordPress, Node.js and Python/Django, and integrates AI features using LLM APIs and RAG pipelines. Currently spends most of his time on the Dell store.",
 };
 
 export const stats = [
@@ -55,8 +55,8 @@ export type Project = {
 
 /** The modern stack Abhishek has moved into — this portfolio is built with it. */
 export const newStack = {
-  note: "Now building with the modern React stack — this portfolio itself is built on it: Next.js 16, React 19 and TypeScript, with GSAP, Lenis, Framer Motion and Three.js for motion and 3D.",
-  items: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "GSAP + ScrollTrigger", "Framer Motion", "Lenis", "Three.js / React Three Fiber", "Vercel"],
+  note: "Now building with the modern stack — this portfolio itself runs on Next.js 16, React 19 and TypeScript, with GSAP, Lenis, Framer Motion and Three.js for motion and 3D. Alongside it: Node.js and Python/Django backends, and AI features built on LLM APIs and RAG pipelines.",
+  items: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS 4", "Node.js", "Python / Django", "LLM + RAG pipelines", "GSAP + ScrollTrigger", "Framer Motion", "Three.js / React Three Fiber", "Vercel"],
 };
 
 export const projects: Project[] = [
@@ -285,10 +285,11 @@ export const services = [
 
 // TODO: remove anything Abhishek hasn't actually used — every item shows on the site and the CV.
 export const skills = [
-  { group: "Languages", items: ["PHP", "JavaScript (ES6+)", "TypeScript", "HTML5", "CSS3", "SQL", "GraphQL", "LESS", "SCSS", "HTL (AEM)", "JSON / XML"] },
-  { group: "eCommerce & CMS", items: ["Magento 2", "Adobe Commerce", "Magento Open Source", "Adobe Experience Manager", "Custom modules", "Checkout"] },
-  { group: "Backend frameworks", items: ["Magento 2 framework", "Laravel", "Node.js", "REST APIs", "GraphQL APIs", "Composer"] },
+  { group: "Languages", items: ["PHP", "JavaScript (ES6+)", "TypeScript", "Python", "HTML5", "CSS3", "SQL", "GraphQL", "Liquid (Shopify)", "LESS", "SCSS", "HTL (AEM)", "JSON / XML"] },
+  { group: "eCommerce & CMS", items: ["Magento 2", "Adobe Commerce", "Shopify", "WordPress", "WooCommerce", "Adobe Experience Manager", "Custom modules", "Checkout"] },
+  { group: "Backend frameworks", items: ["Laravel", "Node.js", "Express.js", "Django", "Magento 2 framework", "REST APIs", "GraphQL APIs", "Composer"] },
   { group: "Frontend frameworks", items: ["React", "Next.js", "Alpine.js", "Knockout.js", "jQuery", "RequireJS"] },
+  { group: "AI & LLM", items: ["LLM integrations", "RAG pipelines", "Prompt engineering", "Embeddings & vector search", "OpenAI / Claude APIs", "AI chatbots"] },
   { group: "Styling & UI", items: ["Tailwind CSS", "Bootstrap", "Responsive design", "Figma to code"] },
   { group: "Motion & 3D", items: ["GSAP + ScrollTrigger", "Framer Motion", "Lenis", "Three.js / R3F"] },
   { group: "Databases & search", items: ["MySQL", "MariaDB", "Elasticsearch / OpenSearch", "Redis"] },

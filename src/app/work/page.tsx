@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import PageHead from "@/components/ui/PageHead";
 import WorkGrid from "@/components/sections/WorkGrid";
 import { projects } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Work",
-  description: "Storefronts for Dell, SanDisk, Western Digital, PlantShed, Raintree and Meraj Couture — Magento 2 and AEM.",
-};
+const description =
+  "Case studies of Magento 2 and Adobe Experience Manager storefronts built for Dell, SanDisk, Western Digital, PlantShed, Raintree and Meraj Couture.";
+
+export const metadata: Metadata = pageMeta({ path: "/work", title: "Work", description });
 
 export default function WorkPage() {
   const magento = projects.filter((p) => p.platform === "Magento 2").length;

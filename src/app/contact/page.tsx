@@ -5,13 +5,13 @@ import ContactForm from "@/components/sections/ContactForm";
 import CopyEmail from "@/components/ui/CopyEmail";
 import Clock from "@/components/ui/Clock";
 import { site } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 import { getPhotos } from "@/lib/photo";
 import Portrait from "@/components/ui/Portrait";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: `Get in touch with ${site.name} — Magento 2, AEM and frontend work, or a full-time role.`,
-};
+const description = `Get in touch with ${site.name} — Magento 2, AEM and frontend work, or a full-time role.`;
+
+export const metadata: Metadata = pageMeta({ path: "/contact", title: "Contact", description });
 
 const steps = [
   ["Brief", "You tell me what the store needs — goals, timeline, links."],

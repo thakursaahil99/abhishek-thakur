@@ -5,12 +5,13 @@ import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, prefersReduced } from "@/lib/gsap";
 import { setLenis } from "@/lib/lenis";
+import { isLite, isTouch } from "@/lib/perf";
 
 export default function SmoothScroll() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (prefersReduced()) return;
+    if (prefersReduced() || isLite() || isTouch()) return;
 
     const lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 1, touchMultiplier: 1.4 });
     setLenis(lenis);

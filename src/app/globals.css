@@ -224,6 +224,17 @@ html.lenis body {
   }
 }
 
+/* Lite mode (low-RAM / low-core devices, small phones) — see src/lib/perf.ts.
+   The grain is a full-screen blended layer and backdrop blur re-samples
+   everything behind it; both are costly on weak GPUs. */
+[data-lite="1"] .grain {
+  display: none;
+}
+[data-lite="1"] * {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   [data-w],
   [data-reveal],

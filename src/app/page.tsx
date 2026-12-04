@@ -9,12 +9,12 @@ import SpecSheet from "@/components/sections/SpecSheet";
 import { getPhotos } from "@/lib/photo";
 
 export default function Home() {
-  const { bust: photo } = getPhotos();
+  const { full, bust } = getPhotos();
   return (
     <>
-      <Hero photo={photo} />
+      <Hero photo={full} />
       <TapeMarquee />
-      <Intro photo={photo} />
+      <Intro photo={bust} />
       <WorkRail />
       <ServicesStack />
       <Journey />

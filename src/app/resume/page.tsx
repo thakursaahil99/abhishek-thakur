@@ -7,11 +7,11 @@ import Avatar from "@/components/ui/Avatar";
 import { getPhotos } from "@/lib/photo";
 import TLink from "@/components/shell/TLink";
 import { journey, newStack, projects, site, skills } from "@/lib/site";
+import { pageMeta } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Résumé",
-  description: `Résumé — ${site.name}, ${site.roleLong}.`,
-};
+const description = `Résumé of ${site.name}, ${site.roleLong} — 4+ years of Magento 2, Adobe Experience Manager, PHP and modern frontend work at ${site.company}.`;
+
+export const metadata: Metadata = pageMeta({ path: "/resume", title: "Résumé", description });
 
 const experience = [
   "Build and maintain Magento 2 storefronts — themes, custom modules, checkout customisation and GraphQL-driven pages.",
@@ -144,7 +144,16 @@ export default function ResumePage() {
                 <section>
                   <H>Core skills</H>
                   <ul className="space-y-1.5 text-[13.5px]">
-                    {["Magento 2 / Adobe Commerce", "Adobe Experience Manager", "PHP · MySQL · GraphQL", "Tailwind CSS · Alpine.js", "Next.js · React · TypeScript"].map((s) => (
+                    {[
+                      "Magento 2 / Adobe Commerce",
+                      "Adobe Experience Manager",
+                      "Shopify · WordPress",
+                      "PHP · Laravel · MySQL",
+                      "Node.js · Python · Django",
+                      "Next.js · React · TypeScript",
+                      "LLM integrations · RAG pipelines",
+                      "Tailwind CSS · Alpine.js",
+                    ].map((s) => (
                       <li key={s} className="flex gap-2">
                         <span className="print-accent text-accent">▸</span>
                         {s}

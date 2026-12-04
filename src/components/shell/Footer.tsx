@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, prefersReduced } from "@/lib/gsap";
+import { isLite } from "@/lib/perf";
 import { scrollToTop } from "@/lib/lenis";
 import { nav, projects, site } from "@/lib/site";
 import TLink from "./TLink";
@@ -10,6 +12,32 @@ import Barcode from "../ui/Barcode";
 import Avatar from "../ui/Avatar";
 import Magnetic from "../anim/Magnetic";
 import SplitReveal from "../anim/SplitReveal";
+
+const Parcels = dynamic(() => import("../three/Parcels"), { ssr: false });
+
+/** Loads three.js only when the footer is about to scroll into view, and never in lite mode. */
+function LazyParcels() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (isLite()) return;
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        setOn(true);
+        io.disconnect();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    io.observe(ref.current!);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div ref={ref} className="h-full w-full">
+      {on && <Parcels />}
+    </div>
+  );
+}
 
 export default function Footer({ face }: { face?: string }) {
   const ref = useRef<HTMLElement>(null);
@@ -61,20 +89,26 @@ export default function Footer({ face }: { face?: string }) {
               className="display max-w-[14ch] text-[clamp(44px,8vw,128px)]"
             />
           </div>
-          <Magnetic strength={0.4}>
-            <TLink
-              href="/contact"
-              data-cursor="Let's go"
-              className="group relative flex h-40 w-40 items-center justify-center overflow-hidden rounded-full bg-accent text-accent-ink md:h-48 md:w-48"
-            >
-              <span className="absolute inset-0 translate-y-full rounded-full bg-ink transition-transform duration-700 [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover:translate-y-0" />
-              <span className="relative text-center text-lg font-semibold leading-tight transition-colors duration-500 group-hover:text-paper">
-                Let&apos;s talk
-                <br />
-                <span className="serif text-2xl italic">→</span>
-              </span>
-            </TLink>
-          </Magnetic>
+          <div className="relative self-center md:mr-10 md:self-auto">
+            {/* 3D parcels orbiting the CTA */}
+            <div className="pointer-events-none absolute -inset-[75%] z-0">
+              <LazyParcels />
+            </div>
+            <Magnetic strength={0.4} className="relative z-10">
+              <TLink
+                href="/contact"
+                data-cursor="Let's go"
+                className="group relative flex h-40 w-40 items-center justify-center overflow-hidden rounded-full bg-accent text-accent-ink md:h-48 md:w-48"
+              >
+                <span className="absolute inset-0 translate-y-full rounded-full bg-ink transition-transform duration-700 [transition-timing-function:cubic-bezier(.7,0,.2,1)] group-hover:translate-y-0" />
+                <span className="relative text-center text-lg font-semibold leading-tight transition-colors duration-500 group-hover:text-paper">
+                  Let&apos;s talk
+                  <br />
+                  <span className="serif text-2xl italic">→</span>
+                </span>
+              </TLink>
+            </Magnetic>
+          </div>
         </div>
 
         <div className="my-14 border-t border-dashed border-ink/25" />
