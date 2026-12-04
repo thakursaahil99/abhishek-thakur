@@ -17,7 +17,7 @@ export const site = {
   phone: "", // TODO: optional, e.g. "+91 98xxxxxx"
   github: "https://github.com/Abhishekthakur123",
   linkedin: "https://www.linkedin.com/in/abhishek-thakur-84a042272/",
-  url: "https://abhishek-thakur.vercel.app", // TODO: final deploy URL
+  url: "https://abhishek-thakur-dev.vercel.app",
   available: "Open to new roles & freelance",
   tagline: "I build the storefronts people actually buy from.",
   intro:
