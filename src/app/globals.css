@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Palette — "Emerald Night & Sunflower".
+ * Dark is the default; light is sage paper with an emerald accent.
+ */
+:root {
+  --paper: #e9ede3;
+  --paper-2: #dde4d6;
+  --card: #f5f7f1;
+  --ink: #0c2219;
+  --ink-soft: #1d3a2e;
+  --muted: #586a5f;
+  --line: rgba(12, 34, 25, 0.14);
+  --accent: #0f7a4f;
+  --accent-ink: #ffffff;
+  --kraft: #c79a63;
+  --grain-blend: multiply;
+  --grain-opacity: 0.06;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #0a1712;
+  --paper-2: #10231b;
+  --card: #13281f;
+  --ink: #eaf0e4;
+  --ink-soft: #c9d4c6;
+  --muted: #8b9d90;
+  --line: rgba(234, 240, 228, 0.12);
+  --accent: #ffd23f;
+  --accent-ink: #0a1712;
+  --kraft: #b98b55;
+  --grain-blend: screen;
+  --grain-opacity: 0.05;
+  color-scheme: dark;
+}
+
+/* Always-dark sections (work rail, footer, menu, preloader, curtain, tape). */
+@layer components {
+  .night {
+    --paper: #06100c;
+    --paper-2: #0e1d17;
+    --card: #11221b;
+    --ink: #eaf0e4;
+    --ink-soft: #c9d4c6;
+    --muted: #8b9d90;
+    --line: rgba(234, 240, 228, 0.13);
+    --accent: #ffd23f;
+    --accent-ink: #06100c;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-kraft: var(--kraft);
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), ui-serif, Georgia, serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Layout helpers — in the components layer so utilities can override them */
+@layer components {
+.wrap {
+  width: 100%;
+  max-width: 1480px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 4vw, 56px);
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.perf {
+  height: 1px;
+  background-image: linear-gradient(to right, var(--line) 55%, transparent 0);
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+}
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.86;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+}
+
+/* Grain overlay */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: var(--grain-blend);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-4%, 3%); }
+  40% { transform: translate(3%, -5%); }
+  60% { transform: translate(-6%, -2%); }
+  80% { transform: translate(5%, 4%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Initial states for JS-driven reveals (avoid a flash before GSAP runs) */
+[data-w] {
+  display: inline-block;
+  transform: translateY(112%);
+  will-change: transform;
+}
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+}
+[data-reveal-children] > * {
+  opacity: 0;
+  transform: translateY(36px);
+}
+
+/* Rolling link text */
+.roll {
+  display: inline-flex;
+  flex-direction: column;
+  height: 1.15em;
+  overflow: hidden;
+  line-height: 1.15;
+}
+.roll > span {
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+.group:hover .roll > span,
+.roll:hover > span {
+  transform: translateY(-100%);
+}
+
+/* Pulse dot */
+.pulse {
+  position: relative;
+}
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: pulse 1.8s ease-out infinite;
+}
+@keyframes pulse {
+  from { transform: scale(1); opacity: 0.7; }
+  to { transform: scale(3); opacity: 0; }
+}
+
+/* Hide native cursor where the custom one runs */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor a,
+  html.has-cursor button,
+  html.has-cursor [data-cursor] {
+    cursor: none;
+  }
+  html.has-cursor input,
+  html.has-cursor textarea {
+    cursor: text;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-w],
+  [data-reveal],
+  [data-reveal-children] > * {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .grain {
+    animation: none;
+  }
+}
+
+/* Print — used by the résumé page */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .no-print,
+  .grain {
+    display: none !important;
+  }
+  [data-reveal],
+  [data-reveal-children] > *,
+  [data-w] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
+  .print-sheet * {
+    color: #111 !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .print-sheet .print-accent {
+    color: #d9400c !important;
+  }
+}
